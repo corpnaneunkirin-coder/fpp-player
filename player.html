@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta name="tpl" content="v11.17">
+<meta name="tpl" content="v11.18">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>정봉채 편 녹취 (촬영본 5개)</title>
@@ -382,7 +382,7 @@ $('#trk').addEventListener('click',e=>{const b=e.target.closest('button[data-tr]
   if(FTR!=null&&trOf(P.t)!==FTR){const tr=TRK[FTR];const f=S.sent.find(s=>s.t0>=tr.off&&s.t0<tr.off+tr.dur);P.pause();P.seek(f?f.t0:tr.off);if(f){setSel({id:f.id,t:f.t0})}}
   document.querySelector('#list').scrollTop=0});
 // ================= transcript render =================
-let q='',fsec='';let FTR=0;try{const v=localStorage.getItem(KEY+':trk');if(v!=null&&v!=='')FTR=(v==='all'?null:+v)}catch(e){}
+let q='',fsec='';let FTR=null;/* v11.18: 열 때는 항상 [전체] 탭 */
 const starU=on=>`<button class="sm bstar bu ${on?'on':''}" data-a="use" title="사용"><span class="star full">⭐</span></button>`;
 const starR=on=>`<button class="sm bstar br ${on?'on':''}" data-a="res" title="예비"><span class="star half">★</span></button>`;
 function rowHTML(s){
