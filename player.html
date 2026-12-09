@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta name="tpl" content="v11.18">
+<meta name="tpl" content="v11.19">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>정봉채 편 녹취 (촬영본 5개)</title>
@@ -757,7 +757,7 @@ function zip1(name,text){const enc=new TextEncoder(),d=enc.encode(text),n=enc.en
 async function deliver(name,text,type){
   if(DL&&location.protocol!=='file:'){let fn=name,data=text;if(/\.fcpxml$/.test(name)){fn=name.replace(/\.fcpxml$/,'.zip');data=zip1(name,text)}
     try{await DL.save({filename:fn,data});toast(fn.endsWith('.zip')?'저장됨 — 압축을 풀면 .fcpxml 파일이 나와요':'저장됨');return}catch(err){if(err&&err.code==='declined')return}}
-  const canDl=!MOBILE&&location.protocol==='file:';
+  const canDl=location.protocol==='file:'?!MOBILE:!window.claude;  // v11.19: R2 등 일반 웹 주소에서도 바로 내려받기
   if(canDl){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast(name+' 저장');return}
   const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="box"><b>${esc(name)}</b><div style="font-size:12px;color:#666">이 화면에서는 파일 저장이 막혀 있어요. [공유/저장]이 되면 그걸로, 아니면 [복사] 후 텍스트 편집기에 붙여넣고 <b>${esc(name)}</b>로 저장하세요.</div><textarea readonly></textarea><div style="display:flex;gap:6px;justify-content:flex-end"><button id="mSh">공유/저장</button><button class="pri" id="mCp">복사</button><button id="mX">닫기</button></div></div>`;
   document.body.appendChild(m);m.querySelector('textarea').value=text;
